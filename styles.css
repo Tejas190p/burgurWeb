@@ -1,0 +1,50 @@
+/* ---------- Tokens and foundations ---------- */
+:root { --bg:#0a0a0a; --char:#161412; --gold:#c9974d; }
+body { font-family: Inter, -apple-system, "SF Pro Display", sans-serif; }
+.gold { color: var(--gold); }
+.glass { background:rgba(30,26,22,.55); border:1px solid rgba(201,151,77,.25); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); }
+.grain { position:fixed; inset:0; z-index:50; pointer-events:none; opacity:.07;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.85'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+
+/* ---------- Footage ---------- */
+#hero, #explode { background:#070707; }
+.stage { width:min(96vw, 82vh, 760px); aspect-ratio:4/3; }
+/* "lighten" and the soft mask melt each black backdrop into the page */
+.hero-video, #frames { width:100%; height:100%; mix-blend-mode:lighten; -webkit-mask-image:radial-gradient(closest-side,#000 82%,transparent 108%); mask-image:radial-gradient(closest-side,#000 82%,transparent 108%); }
+.stack { width:min(88vw, 56vh, 520px); }
+#frames { display:block; height:auto; aspect-ratio:756/880; -webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent); mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent); }
+.cover { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+.shade { position:absolute; inset:0; background:linear-gradient(transparent 45%,rgba(10,10,10,.92)); }
+
+/* Embers */
+.ember { position:absolute; bottom:-10px; width:3px; height:3px; border-radius:50%; background:#ff9a3c; box-shadow:0 0 8px 2px #ff6a00; opacity:0; animation:rise linear infinite; }
+@keyframes rise { 15% { opacity:.8; } 100% { transform:translate(40px,-100vh); opacity:0; } }
+
+/* ---------- Ingredient labels: a list on mobile, callouts on desktop ---------- */
+.labels { width:min(90vw,420px); margin-top:4rem; display:grid; gap:.6rem; }
+.labels li { border-radius:14px; padding:.7rem 1rem; font-size:.8rem; color:#a8a29e; }
+.labels b { display:block; color:#f5f5f4; font-size:.95rem; }
+@media (min-width:900px) and (prefers-reduced-motion:no-preference) {
+  .labels { position:absolute; inset:0; width:auto; margin:0; display:block; }
+  .labels li { position:absolute; top:var(--y); width:220px; translate:0 -50%; }
+  .labels .r { left:96%; }
+  .labels .l { right:96%; }
+}
+
+/* ---------- Sizzle fallback: glowing flat-top ---------- */
+.frame { background:linear-gradient(#050505, #1a0d07); will-change:transform; }
+/* ---------- Taste rail: swipe by default, pinned on desktop ---------- */
+.rail { overflow-x:auto; scroll-snap-type:x mandatory; }
+.track { display:flex; gap:1.5rem; width:max-content; padding:0 1.5rem; }
+.card { scroll-snap-align:center; position:relative; width:min(80vw,520px); height:60vh; border-radius:28px; overflow:hidden; display:flex; flex-direction:column; justify-content:flex-end; padding:2rem; background:radial-gradient(circle at 60% 30%,#8a5a24,var(--char) 65%); }
+.card img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:0; }
+.card img.ready { opacity:1; }
+.card h3, .card p { position:relative; text-shadow:0 2px 12px #000; }
+.card h3 { font-size:1.8rem; font-weight:800; }
+
+/* ---------- CTA ---------- */
+.cta { padding:1.1rem 3.5rem; border-radius:99px; background:linear-gradient(135deg,#f0cf91,#a9732f); color:#120b04; font-weight:800; box-shadow:0 0 40px rgba(201,151,77,.45); transition:transform .25s, box-shadow .25s; }
+.cta:hover, .cta:focus-visible { transform:translateY(-3px) scale(1.04); box-shadow:0 0 80px rgba(201,151,77,.8); }
+.cta:active { transform:scale(.96); }
+
+@media (prefers-reduced-motion:reduce) { .ember { animation:none; } }
